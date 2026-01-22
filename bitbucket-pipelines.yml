@@ -1,0 +1,19 @@
+pipelines:
+  branches:
+    "**":
+      - step:
+          name: Build & Test
+          script:
+            - echo "Running pipeline"
+
+      - step:
+          name: Create Pull Request
+          script:
+            - pipe: atlassian/bitbucket-pipe-create-pull-request:1.1.2
+              variables:
+                BITBUCKET_USERNAME: $BB_USER
+                BITBUCKET_APP_PASSWORD: $BB_APP_PASSWORD
+                REPOSITORY: $BITBUCKET_REPO_SLUG
+                FROM_BRANCH: $BITBUCKET_BRANCH
+                TO_BRANCH: main
+                TITLE: "Auto PR from $BITBUCKET_BRANCH"
